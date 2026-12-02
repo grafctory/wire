@@ -8,7 +8,15 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 > [!NOTE]
 > Packages published under the `@grafctory` scope from version 0.13.1; earlier versions were published under `@metreeca`.
 
-## [0.14.0](https://github.com/grafctory/wire/compare/v0.13.3...HEAD)
+## [Unreleased](https://github.com/grafctory/wire/compare/v0.14.0...HEAD)
+
+## [0.14.0](https://github.com/grafctory/wire/compare/v0.13.3...v0.14.0) - 2026-12-02
+
+### Changed
+
+- **Breaking**: Upgrade `@grafctory/http` to `^0.7.0` in `@grafctory/wire-sparql-http` and
+  `@grafctory/wire-sparql-rdf4j`; projects using it alongside these connectors raise their own range to match, so a
+  single copy is shared
 
 ## [0.13.3](https://github.com/grafctory/wire/compare/v0.13.2...v0.13.3) - 2026-11-26
 
