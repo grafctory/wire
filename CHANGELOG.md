@@ -10,6 +10,13 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.15.0](https://github.com/grafctory/wire/compare/v0.14.0...HEAD)
 
+### Changed
+
+- **Breaking**: `@grafctory/wire-sparql-http` and `@grafctory/wire-sparql-rdf4j` reject a network failure with a problem
+  stating the status a gateway would answer with, such as `502` for a refused connection or `504` for a timeout,
+  rather than `0`. An endpoint error with an RFC 9457 body rejects with the problem the body describes, rather than
+  carrying it as `report`
+
 ## [0.14.0](https://github.com/grafctory/wire/compare/v0.13.3...v0.14.0) - 2026-12-02
 
 ### Changed

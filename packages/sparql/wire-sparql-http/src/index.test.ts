@@ -150,6 +150,37 @@ describe("createHTTPRepository", () => {
 
 	});
 
+	describe("failures", () => {
+
+		const query = "http://example.org/sparql";
+
+		test("rejects a network failure with a bad gateway problem", async () => {
+
+			const fetch = vi.fn<typeof globalThis.fetch>(async () => { throw new TypeError("fetch failed"); });
+
+			const http = createHTTPRepository({ query, fetch });
+
+			await expect(http.ask("ask {}")).rejects.toMatchObject({ status: 502, detail: "fetch failed" });
+
+		});
+
+		test("rejects with the problem an endpoint describes", async () => {
+
+			const fetch = vi.fn<typeof globalThis.fetch>(async () => new Response(
+				JSON.stringify({ title: "Conflict", detail: "conflicting dataset" }),
+				{ status: 409, headers: { "Content-Type": "application/problem+json" } }
+			));
+
+			const http = createHTTPRepository({ query, fetch });
+
+			await expect(http.ask("ask {}")).rejects.toMatchObject({
+				status: 409, title: "Conflict", detail: "conflicting dataset"
+			});
+
+		});
+
+	});
+
 });
 
 

@@ -32,7 +32,8 @@ import { isError } from "@grafctory/core";
 import { type IRI } from "@grafctory/core/resource";
 import { immutable } from "@grafctory/core/values";
 import { createFetch } from "@grafctory/http";
-import { type Problem, success } from "@grafctory/http/success";
+import { type Problem, reject } from "@grafctory/http/reject";
+import { resolve } from "@grafctory/http/resolve";
 import { transport } from "@grafctory/http/transport";
 import { type Triple } from "@grafctory/trio";
 import { decodeNTriples, encodeNTriples, NTriples } from "@grafctory/trio/ntriples";
@@ -67,9 +68,10 @@ import { decodeTuples, type SPARQLBindings, type SPARQLBoolean } from "./index.c
  *
  * **Error handling** — every HTTP exchange is funnelled through {@link createFetch}, so:
  *
- * - Network failures (DNS, refused connection, TLS, abort) reject with a {@link Problem} carrying `status: 0`
- * - Non-2xx responses reject with a {@link Problem} carrying the wire status, the response `statusText` as `detail`,
- *   and the parsed body (RFC 7807 JSON, plain text, or omitted) as `report`
+ * - Network failures (DNS, refused connection, TLS) reject with a {@link Problem} carrying the status a gateway
+ *   would answer with, such as `502` for a refused connection or `504` for a timeout, and the reason as `detail`
+ * - Non-2xx responses reject with the {@link Problem} an RFC 9457 body describes, or else with one carrying the wire
+ *   status, the response `statusText` as `detail`, and the parsed body (plain text or JSON, or omitted) as `report`
  * - Malformed JSON in a 2xx `ask`/`select` response rejects with a synthesised {@link Problem} carrying the response
  *   status and a parse-failure `detail`
  * - A 2xx `construct` response whose `Content-Type` is not N-Triples rejects with a synthesised {@link Problem}
@@ -109,7 +111,7 @@ export function createHTTPRepository({
 
 }): Repository {
 
-	const remote = createFetch(success(), transport(fetch));
+	const remote = createFetch(reject(), resolve(), transport(fetch));
 
 
 	const repository: Repository = immutable({
