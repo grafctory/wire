@@ -12,6 +12,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Breaking**: Upgrade `@grafctory/http` to `^0.8.0`; projects using it alongside these packages raise their own
+  range as well, so that it is shared as a single copy
 - **Breaking**: `@grafctory/wire-sparql-http` and `@grafctory/wire-sparql-rdf4j` reject a network failure with a problem
   stating the status a gateway would answer with, such as `502` for a refused connection or `504` for a timeout,
   rather than `0`. An endpoint error with an RFC 9457 body rejects with the problem the body describes, rather than
