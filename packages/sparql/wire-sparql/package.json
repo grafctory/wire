@@ -1,6 +1,6 @@
 {
   "name": "@grafctory/wire-sparql",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "SPARQL 1.1 query language framework for @grafctory/wire storage connectors.",
   "keywords": [
     "typescript",
