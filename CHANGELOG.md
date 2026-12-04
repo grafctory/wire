@@ -10,6 +10,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.16.0](https://github.com/grafctory/wire/compare/v0.15.0...HEAD)
 
+### Changed
+
+- **Breaking**: Upgrade `@grafctory/core` to `^0.15.0`, `@grafctory/http` to `^0.9.0` and `@grafctory/trio` to
+  `^0.4.0`; projects using them alongside these packages raise their own ranges to match, so each is shared once
+
 ## [0.15.0](https://github.com/grafctory/wire/compare/v0.14.0...v0.15.0) - 2026-12-03
 
 ### Changed

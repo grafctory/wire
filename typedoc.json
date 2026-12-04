@@ -17,7 +17,7 @@
   "externalSymbolLinkMappings": {
     "@grafctory/http": {
       "createFetch": "https://grafctory.github.io/http/functions/index.createFetch.html",
-      "Problem": "https://grafctory.github.io/http/types/success.Problem.html"
+      "Problem": "https://grafctory.github.io/http/types/reject.Problem.html"
     }
   },
   "githubPages": false,
