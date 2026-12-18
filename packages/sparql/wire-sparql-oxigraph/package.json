@@ -44,18 +44,18 @@
   "scripts": {
     "clean": "ush rm dist docs node_modules",
     "build": "ush rm dist && tsc -p tsconfig.build.json",
-    "check": "npx vitest --typecheck run"
+    "check": "npx vitest --config ../../../vitest.config.ts --root . --typecheck run"
   },
   "dependencies": {
     "@grafctory/core": "^0.16.0",
     "@grafctory/trio": "^0.5.0",
     "@grafctory/wire-sparql": "^0.17.0"
   },
-  "peerDependencies": {
-    "oxigraph": ">=0.5.0"
-  },
   "devDependencies": {
     "typescript": "^6.0.3",
-    "vitest": "^4.0.13"
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "oxigraph": ">=0.5.0"
   }
 }

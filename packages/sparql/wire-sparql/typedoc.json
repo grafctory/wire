@@ -2,13 +2,5 @@
   "entryPoints": [
     "src/index.ts",
     "src/builder.ts"
-  ],
-  "externalSymbolLinkMappings": {
-    "@grafctory/core": {
-      "*": "https://grafctory.github.io/core/"
-    },
-    "@grafctory/trio": {
-      "*": "https://grafctory.github.io/trio/"
-    }
-  }
+  ]
 }

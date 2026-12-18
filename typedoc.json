@@ -8,17 +8,41 @@
   "readme": "README.md",
   "hostedBaseUrl": "https://grafctory.github.io/wire/",
   "useFirstParagraphOfCommentAsSummary": true,
+  "highlightLanguages": [
+    "shell",
+    "typescript"
+  ],
+  "externalSymbolLinkMappings": {
+    "typescript": {
+      "Promise": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+      "RequestInfo": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch#resource",
+      "RequestInit": "https://developer.mozilla.org/en-US/docs/Web/API/RequestInit",
+      "Response": "https://developer.mozilla.org/en-US/docs/Web/API/Response",
+      "TemplateStringsArray": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates",
+      "URL": "https://developer.mozilla.org/en-US/docs/Web/API/URL"
+    },
+    "@grafctory/core": {
+      "*": "https://grafctory.github.io/core/",
+      "IRI": "https://grafctory.github.io/core/types/resource.IRI.html"
+    },
+    "@grafctory/http": {
+      "createFetch": "https://grafctory.github.io/http/functions/index.createFetch.html",
+      "Problem": "https://grafctory.github.io/http/types/reject.Problem.html"
+    },
+    "@grafctory/trio": {
+      "*": "https://grafctory.github.io/trio/",
+      "Named": "https://grafctory.github.io/trio/types/index.Named.html",
+      "Predicate": "https://grafctory.github.io/trio/types/index.Predicate.html",
+      "Subject": "https://grafctory.github.io/trio/types/index.Subject.html",
+      "Term": "https://grafctory.github.io/trio/types/index.Term.html",
+      "Triple": "https://grafctory.github.io/trio/types/index.Triple.html"
+    }
+  },
   "favicon": "https://www.metreeca.com/200.svg",
   "sourceLinkExternal": true,
   "markdownLinkExternal": true,
   "navigationLinks": {
     "GitHub": "https://github.com/grafctory/wire"
-  },
-  "externalSymbolLinkMappings": {
-    "@grafctory/http": {
-      "createFetch": "https://grafctory.github.io/http/functions/index.createFetch.html",
-      "Problem": "https://grafctory.github.io/http/types/reject.Problem.html"
-    }
   },
   "githubPages": false,
   "hideGenerator": true,
@@ -26,13 +50,10 @@
   "headings": {
     "readme": false
   },
-  "highlightLanguages": [
-    "shell",
-    "typescript"
-  ],
   "packageOptions": {
     "tsconfig": "./tsconfig.build.json",
     "includeVersion": true,
+    "excludeExternals": true,
     "sortEntryPoints": false,
     "sort": [
       "source-order"
