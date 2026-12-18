@@ -5,8 +5,8 @@ description: Development guidelines for the in-memory Oxigraph WASM connector.
 
 # References
 
-- [Oxigraph JS](https://github.com/oxigraph/oxigraph/blob/main/js/README.md) - In-memory JavaScript/WASM SPARQL store
-  embedded in-process
+- [oxigraph](https://github.com/oxigraph/oxigraph/blob/main/js/README.md) - In-memory JavaScript/WASM SPARQL store
+  embedded in-process ([GitHub](https://github.com/oxigraph/oxigraph/tree/HEAD/js))
 
 > [!NOTE]
 > This is a general-purpose `@grafctory/wire-sparql` connector, not merely a test fixture: it runs in-process, with no
